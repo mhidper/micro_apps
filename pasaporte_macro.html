@@ -1086,7 +1086,7 @@
   </footer>
 
   <!-- Base de Datos Cifrada -->
-  <script src="data/calificaciones_cifradas.js?v=20260929_v10"></script>
+  <script src="data/calificaciones_cifradas.js?v=20261129_v11"></script>
 
   <!-- Lógica Interactiva y Criptográfica -->
   <script>
@@ -1573,7 +1573,7 @@
             // Sesión futura pendiente
             return `<circle cx="${p.x}" cy="${padTop + chartH}" r="3" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />`;
           }
-          const isLatest = (p.sesion === data.total_sesiones_evaluadas + 1 || p.sesion === 2);
+          const isLatest = (p.sesion === data.total_sesiones_evaluadas + 1 || p.sesion === 14);
           if (isLatest) {
             // Última sesión evaluada: punto pulsante dorado con callout de puntuación
             return `
