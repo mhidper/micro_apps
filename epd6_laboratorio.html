@@ -4962,28 +4962,252 @@
     // =========================================================================
     // 2. REPOSITORIO DE INFORMES CIEGOS (EPD 5) Y CASOS DE REFERENCIA
     // =========================================================================
-    const IS_DEMO_MODE = true;
+    const IS_DEMO_MODE = false;
     const IS_SIMULACRO = false || new URLSearchParams(window.location.search).get('simulacro') === '1';
     const UNLOCK_ISO = "2026-11-30T12:59:00+01:00";
     const UNLOCK_TIMESTAMP = new Date(UNLOCK_ISO).getTime();
     const BLIND_REPORTS = [
   {
-    "code": "PSLL-INF-1042",
+    "code": "PSLL-INF-1319",
+    "caseId": 4,
+    "file": "data/epd5_ciegos/Informe_Ciego_PSLL-INF-1319.pdf",
+    "authorHashes": [
+      "33c786f943473cf0e1146e147ab25b99a2f79069fbd551008964986ac74360b8",
+      "7100372cb75245a9d3327a895f4fe1188ffda7f2380810ab98ae44d212d260f9",
+      "bf416bdc104e6fbdc27786093120b9fa2e08c13cf70f8611ac7d3ef2354d4d49"
+    ]
+  },
+  {
+    "code": "PSLL-INF-1465",
     "caseId": 1,
-    "file": "data/epd5_ciegos/Informe_Ciego_PSLL-INF-1042.pdf",
-    "authorHashes": []
+    "file": "data/epd5_ciegos/Informe_Ciego_PSLL-INF-1465.pdf",
+    "authorHashes": [
+      "5eec9a143f2ec02fed7d4feff331f979b21eeb9c8ef2f875ff309358b9a95f38"
+    ]
   },
   {
-    "code": "PSLL-INF-2874",
+    "code": "PSLL-INF-1476",
     "caseId": 3,
-    "file": "data/epd5_ciegos/Informe_Ciego_PSLL-INF-2874.pdf",
-    "authorHashes": []
+    "file": "data/epd5_ciegos/Informe_Ciego_PSLL-INF-1476.pdf",
+    "authorHashes": [
+      "a7cb4f22217419298c3b8798383b53978a566e9b3641712c9097e7f3f351b3d5",
+      "b7762ef79406896e0bc20e60783c8527da7c7fe152f61998a1c95076406aa43a",
+      "ed50a168306bec799352921ed3458bf28b9a5cb6f35f2668fd0a88388d68a896"
+    ]
   },
   {
-    "code": "PSLL-INF-5190",
+    "code": "PSLL-INF-2625",
     "caseId": 5,
-    "file": "data/epd5_ciegos/Informe_Ciego_PSLL-INF-5190.pdf",
-    "authorHashes": []
+    "file": "data/epd5_ciegos/Informe_Ciego_PSLL-INF-2625.pdf",
+    "authorHashes": [
+      "ac4780133aeb14e66201fd71fb77e3e95d7a958de733bc4f3574d922952ee2be"
+    ]
+  },
+  {
+    "code": "PSLL-INF-2812",
+    "caseId": 3,
+    "file": "data/epd5_ciegos/Informe_Ciego_PSLL-INF-2812.pdf",
+    "authorHashes": [
+      "318d7d356df1098a5ac9e19aee85fa9628b06fc5dbbe1cea84b419bbb53f9410",
+      "3824e01d16436271bda0ce61ddb154f66fe351a13c761162bb1b6f1af747ef6d"
+    ]
+  },
+  {
+    "code": "PSLL-INF-2884",
+    "caseId": 2,
+    "file": "data/epd5_ciegos/Informe_Ciego_PSLL-INF-2884.pdf",
+    "authorHashes": [
+      "7d7bc0b692d75b7ee158fcf41ba5e0d5bf5434a7ca9fece89dc7d5b39377197d",
+      "ef85062ae2e4e0160d0d49c327284d749549438eb3981068b858e5fcc5e61d8f",
+      "f223578c0c732ea1ff371fe626b222521ef3d323ef8d7dad152be705040ecbdd"
+    ]
+  },
+  {
+    "code": "PSLL-INF-3264",
+    "caseId": 5,
+    "file": "data/epd5_ciegos/Informe_Ciego_PSLL-INF-3264.pdf",
+    "authorHashes": [
+      "2fc96eb53eb5041e324896191fe32941a3b7b30b31eb5e4d9f94752304c796ef",
+      "d5d712c0094b53b5f28180144f0a4a73b90a0753dcd84e13bf77688f8efaaf2d",
+      "db44dee7550cfae9c5005e869b17f986fe10b8f66a63375fa939790937159796"
+    ]
+  },
+  {
+    "code": "PSLL-INF-3306",
+    "caseId": 2,
+    "file": "data/epd5_ciegos/Informe_Ciego_PSLL-INF-3306.pdf",
+    "authorHashes": [
+      "24fc8d597a1a80b9eb282643d2a20238f4d3f0bbee70efeae9716805952fe24a"
+    ]
+  },
+  {
+    "code": "PSLL-INF-3361",
+    "caseId": 3,
+    "file": "data/epd5_ciegos/Informe_Ciego_PSLL-INF-3361.pdf",
+    "authorHashes": [
+      "593aac96742161d48286401fa2371c05a4d9975b59c6e9289eb838c3c516bfff",
+      "70981923a2c15b8046d29e003c0edbc0c617ce1b44cead54d48c8a163f957333",
+      "7e6325c57a7547398765f334c3aac14fbff1f13940abef8f4853433ac31d75e4"
+    ]
+  },
+  {
+    "code": "PSLL-INF-3831",
+    "caseId": 5,
+    "file": "data/epd5_ciegos/Informe_Ciego_PSLL-INF-3831.pdf",
+    "authorHashes": [
+      "d57a089bfce4192e18d5099b9142a9a269d85db2cf867aa1a41c9fada2661ce1"
+    ]
+  },
+  {
+    "code": "PSLL-INF-4515",
+    "caseId": 5,
+    "file": "data/epd5_ciegos/Informe_Ciego_PSLL-INF-4515.pdf",
+    "authorHashes": [
+      "aae240baefee29f8c94bcea6a9dc7949c4a09a38c786271ed8bd9b1b0f760c3d",
+      "bc4fba0ab5538b29036a2eb76787cdc014eb4cf7fc3640ca0e45712b230f7be7"
+    ]
+  },
+  {
+    "code": "PSLL-INF-4836",
+    "caseId": 1,
+    "file": "data/epd5_ciegos/Informe_Ciego_PSLL-INF-4836.pdf",
+    "authorHashes": [
+      "c71a55657ed266bd60374ef99efec8452a401e9a040c6faa0ebe5266f86656ea",
+      "c982fba1349a80d3d627a6015918e66f2185fdbc713e8a841f2c353e6a442ff2",
+      "ceb86f11124d77ca0c6450554fbd53d52ee2e57947cffe16902cf651be0eb565"
+    ]
+  },
+  {
+    "code": "PSLL-INF-5012",
+    "caseId": 3,
+    "file": "data/epd5_ciegos/Informe_Ciego_PSLL-INF-5012.pdf",
+    "authorHashes": [
+      "5f059aaf0db9b9afb65acaaae94b541f7ad396db7e85c227f167781df2ccbd5f",
+      "e4878e78e86b2d98df155e507f45f415eb2dc5282d333cd39d40ecaa4dac6afe",
+      "e6e161cf971bbd65893cdb9aeb789ec1d59ec32af845f0866451c5983ea48171"
+    ]
+  },
+  {
+    "code": "PSLL-INF-5279",
+    "caseId": 3,
+    "file": "data/epd5_ciegos/Informe_Ciego_PSLL-INF-5279.pdf",
+    "authorHashes": [
+      "673fc97bf13dba31f694ab00973ae915dca112799b0f59a8a3ebd996ed49ad42"
+    ]
+  },
+  {
+    "code": "PSLL-INF-5415",
+    "caseId": 5,
+    "file": "data/epd5_ciegos/Informe_Ciego_PSLL-INF-5415.pdf",
+    "authorHashes": [
+      "73b24f79d99564f20b8cfd0248ed145baf5682f4e2b4952c68aa905d651094c2"
+    ]
+  },
+  {
+    "code": "PSLL-INF-5838",
+    "caseId": 4,
+    "file": "data/epd5_ciegos/Informe_Ciego_PSLL-INF-5838.pdf",
+    "authorHashes": [
+      "d4126e9e5724b58a638f3ce921e2bfa994099ccf131b33967714206f139e7216"
+    ]
+  },
+  {
+    "code": "PSLL-INF-5867",
+    "caseId": 1,
+    "file": "data/epd5_ciegos/Informe_Ciego_PSLL-INF-5867.pdf",
+    "authorHashes": [
+      "19c639ca8550572031cc05fd6b5c5dc94c4f559645fdc8996892232e980865c5",
+      "da06ba943b3b34255a0653ea9d0fc35bae1a3a5caddc3cbf7e49c22dc51ffbe7"
+    ]
+  },
+  {
+    "code": "PSLL-INF-6358",
+    "caseId": 2,
+    "file": "data/epd5_ciegos/Informe_Ciego_PSLL-INF-6358.pdf",
+    "authorHashes": [
+      "8b7887bf23fcc45eb64b60ee16cf9c8b3490aa58fff0cf6a9e43e28e772ce559"
+    ]
+  },
+  {
+    "code": "PSLL-INF-6478",
+    "caseId": 5,
+    "file": "data/epd5_ciegos/Informe_Ciego_PSLL-INF-6478.pdf",
+    "authorHashes": [
+      "cce390846917f630ea2238ce2d9e901cfbb6e496d8b315eee6ba989de07d1fc5"
+    ]
+  },
+  {
+    "code": "PSLL-INF-6514",
+    "caseId": 1,
+    "file": "data/epd5_ciegos/Informe_Ciego_PSLL-INF-6514.pdf",
+    "authorHashes": [
+      "298a9089c558110b7b245b22d4c2390ab5d4cb9c54c265f279b3023d11eedf63",
+      "94a552d26e8740ba71ad47b53ba21c3bfa166da5a1c81517a6238d06ecc56a04"
+    ]
+  },
+  {
+    "code": "PSLL-INF-6900",
+    "caseId": 5,
+    "file": "data/epd5_ciegos/Informe_Ciego_PSLL-INF-6900.pdf",
+    "authorHashes": [
+      "0d3e2154fdd04bb8f10846e320a7a6c8c2219d891f11fa8d3e62e7b9863461fb",
+      "2cbc410500b2032c719537d8116cde80a98b3cd5fb373ba0a1ee42257413c0c8"
+    ]
+  },
+  {
+    "code": "PSLL-INF-8486",
+    "caseId": 1,
+    "file": "data/epd5_ciegos/Informe_Ciego_PSLL-INF-8486.pdf",
+    "authorHashes": [
+      "54027aeb171ec45707766d1b03356722ea91ec8f03dce9144d5288a663e4de96",
+      "9d2910b65f80072941756ea10057361b85a728f4c221ba59e8fba660bba3789a",
+      "c5db08067e5a9bd3e34b7dd7db9e399a67b2157d9508e8f137da593676ec5b5f"
+    ]
+  },
+  {
+    "code": "PSLL-INF-8626",
+    "caseId": 2,
+    "file": "data/epd5_ciegos/Informe_Ciego_PSLL-INF-8626.pdf",
+    "authorHashes": [
+      "88c7434bfab026b3057a9dd9e8b712162ec6b3b2debc290b6500418588814148",
+      "8b68fc5baec7265bf87cb72dfbdf789b1f185c630ee2f32868ba1ac1046456d9"
+    ]
+  },
+  {
+    "code": "PSLL-INF-8670",
+    "caseId": 1,
+    "file": "data/epd5_ciegos/Informe_Ciego_PSLL-INF-8670.pdf",
+    "authorHashes": [
+      "116f248f4b53b7e52ed26a99ba4c18d9cb6c24a9404bfd63cfd563e9a7fe7bcf",
+      "56116859e458dfa8dcceee1337f6fbec0abfc65c6623155273aa84463882c78f"
+    ]
+  },
+  {
+    "code": "PSLL-INF-9482",
+    "caseId": 3,
+    "file": "data/epd5_ciegos/Informe_Ciego_PSLL-INF-9482.pdf",
+    "authorHashes": [
+      "8162f1eb249d1475fa113b3813aacc0b68678cbcbe41f3c6a9c3d8b811e95320",
+      "f7495859710fd8d8fecb9f1b7743cdafb5c80f2829440d064eb8892b4287c704"
+    ]
+  },
+  {
+    "code": "PSLL-INF-9955",
+    "caseId": 3,
+    "file": "data/epd5_ciegos/Informe_Ciego_PSLL-INF-9955.pdf",
+    "authorHashes": [
+      "5cd4596ae63202c0f8ce1088ea9401d5ee019bdb629c918607ef00ec00e8ff44",
+      "9cefcd131f3545ea5110cc799530d074e90bef98b42819c51762881caf438fbc"
+    ]
+  },
+  {
+    "code": "PSLL-INF-9968",
+    "caseId": 2,
+    "file": "data/epd5_ciegos/Informe_Ciego_PSLL-INF-9968.pdf",
+    "authorHashes": [
+      "7003b24ec20587ba7e5c46767df8c8ca9629158c1500023bd8fdf798fcf1a9ed",
+      "c0a607c1777eb4f61967c00a52c9adace87e6db538985f8410c898711aa02709"
+    ]
   }
 ];
 
