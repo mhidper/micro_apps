@@ -546,6 +546,14 @@
 
     <!-- ================= PANTALLA DE LOGIN DE EQUIPO ================= -->
     <section id="loginScreen" class="login-card">
+      <div class="alert-box danger" style="background:#FEE2E2; border:1.5px solid #EF4444; color:#991B1B; padding:14px 18px; border-radius:8px; margin-bottom:18px;">
+        <div style="font-size:1.05rem; font-weight:800; display:flex; align-items:center; gap:8px;">
+          <span>🔒</span> Laboratorio Cerrado · Plazo Oficial Finalizado
+        </div>
+        <p style="margin:6px 0 0 0; font-size:0.9rem; line-height:1.45;">
+          El plazo oficial de redacción y entrega del Informe Técnico Ciego de la <strong>Sesión 05</strong> finalizó el <strong>domingo 29 de noviembre a las 23:59:59</strong>. El laboratorio se encuentra actualmente en modo de solo consulta.
+        </p>
+      </div>
       <h2>🔐 Acceso al Taller Integrador · EPD 5</h2>
       <p class="login-sub">
         Configura tu equipo definitivo para el <strong>Informe Técnico Integrado (0,50 pt)</strong>. El sistema generará un <strong>Código Ciego único</strong> (<code>PSLL-INF-XXXX</code>) para que vuestro PDF sea 100% anónimo en la Auditoría Cruzada de la EPD 6 (0,50 pt), manteniendo la trazabilidad oficial con el profesor.
@@ -5609,6 +5617,13 @@
     }
 
     async function sealAndGenerateBlindPDF() {
+      const DEADLINE_ISO = "2026-11-29T23:59:59";
+      const isTeacher = (currentTeam && currentTeam.leader === 'mhidper') || (new URLSearchParams(window.location.search)).get('docente') === '1';
+      if (!isTeacher && Date.now() > new Date(DEADLINE_ISO).getTime()) {
+        alert("🔒 Plazo oficial finalizado.\n\nEl plazo de entrega y generación de nuevos informes de la Sesión 05 cerró el domingo 29 de noviembre a las 23:59:59.\n\nLa sesión se encuentra en modo solo consulta.");
+        return;
+      }
+
       if (!runAutoValidation()) {
         alert("⚠️ Aún no puedes sellar el informe.\n\nAsegúrate de completar el mínimo de palabras en los 5 bloques y de que no aparezcan nombres ni acrónimos del equipo en el texto (revisa la Fase 3).");
         switchPhase(3);
