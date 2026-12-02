@@ -82,7 +82,7 @@
     var s = String(txt).trim()
       .replace(/[−–—]/g, '-')
       .replace(/\s+/g, '')
-      .replace(/(M€|€|%|pp|p\.p\.|pb|x)$/i, '')
+      .replace(/(Mm€|M€|USD\/€|\$\/€|€|%|pp|p\.p\.|pb|x)$/i, '')
       .replace(/^\+/, '');
     if (!s) return NaN;
     var tienePunto = s.indexOf('.') >= 0, tieneComa = s.indexOf(',') >= 0;
@@ -105,7 +105,7 @@
   function candidatos(txt) {
     var out = [], v1 = leerNumero(txt);
     if (isFinite(v1)) out.push(v1);
-    var s = String(txt || '').trim().replace(/[−–—]/g, '-').replace(/\s+/g, '').replace(/(M€|€|%|pp|p\.p\.|pb|x)$/i, '').replace(/^\+/, '');
+    var s = String(txt || '').trim().replace(/[−–—]/g, '-').replace(/\s+/g, '').replace(/(Mm€|M€|USD\/€|\$\/€|€|%|pp|p\.p\.|pb|x)$/i, '').replace(/^\+/, '');
     if (/^-?\d{1,3}\.\d{3}$/.test(s)) { var v2 = parseFloat(s); if (out.indexOf(v2) < 0) out.push(v2); }
     return out;
   }

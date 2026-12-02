@@ -117,7 +117,9 @@
   function vistaEPD(e) {
     $atras.hidden = false;
     document.title = 'EPD ' + e.num + ' · ' + e.titulo + ' · Práctica Macro';
-    var h = '<section class="intro intro-epd"><p class="antetitulo">EPD ' + e.num + ' · ' + esc(e.sesiones) + '</p><h1>' + esc(e.titulo) + '</h1><p class="lede">' + esc(e.resumen) + '</p></section><section class="lista-tipos">';
+    var h = '<section class="intro intro-epd"><p class="antetitulo">EPD ' + e.num + ' · ' + esc(e.sesiones) + '</p><h1>' + esc(e.titulo) + '</h1><p class="lede">' + esc(e.resumen) + '</p></section>' +
+      (e.guiaHtml ? '<section class="guia-epd-wrap">' + e.guiaHtml + '</section>' : '') +
+      '<section class="lista-tipos">';
     e.tipos.forEach(function (t) {
       var p = prog(t.id);
       h += '<a class="tarjeta-tipo" href="#/' + e.id + '/' + t.id + '">' +
@@ -171,7 +173,7 @@
         }).join('') + '</fieldset>';
         h += '<div class="fila-resp"><button type="button" class="btn btn-comp" data-acc="comp">Comprobar</button>';
       } else {
-        var u = q.unidad === '%' ? '%' : q.unidad === 'pp' ? 'pp' : q.unidad === '€' ? '€' : q.unidad === 'x' ? 'x' : '';
+        var u = q.unidad === '%' ? '%' : q.unidad === 'pp' ? 'pp' : q.unidad === '€' ? '€' : q.unidad === 'Mm€' ? 'Mm€' : q.unidad === 'M€' ? 'M€' : q.unidad === '$/€' ? '$/€' : q.unidad === 'x' ? 'x' : q.unidad === 'miles' ? 'miles' : q.unidad === 'unidades' ? 'uds.' : '';
         h += '<div class="fila-resp"><span class="campo"><input type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-label="Respuesta del apartado ' + L + '" placeholder="Tu respuesta">' + (u ? '<span class="unidad">' + u + '</span>' : '') + '</span>' +
           '<button type="button" class="btn btn-comp" data-acc="comp">Comprobar</button>';
       }
@@ -275,7 +277,7 @@
         evento('apartado', { detalle: { apartado: q.id, estado: 'solucion_vista' } });
         li.classList.remove('mal', 'casi'); li.classList.add('revelada');
         var fb = li.querySelector('.fb');
-        var solTxt = q.tipo === 'opc' ? q.opciones[q.correcta] : MP.fmt(q.sol, q.dec === undefined ? 2 : q.dec) + (q.unidad === '%' ? '%' : q.unidad === 'pp' ? ' pp' : q.unidad === '€' ? ' €' : q.unidad === 'x' ? 'x' : '');
+        var solTxt = q.tipo === 'opc' ? q.opciones[q.correcta] : MP.fmt(q.sol, q.dec === undefined ? 2 : q.dec) + (q.unidad === '%' ? '%' : q.unidad === 'pp' ? ' pp' : q.unidad === '€' ? ' €' : q.unidad === 'Mm€' ? ' Mm€' : q.unidad === 'M€' ? ' M€' : q.unidad === '$/€' ? ' $/€' : q.unidad === 'x' ? 'x' : q.unidad === 'miles' ? ' miles' : q.unidad === 'unidades' ? ' unidades' : '');
         fb.innerHTML = '<b>Respuesta:</b> ' + solTxt;
         if (q.tipo === 'opc') { var r = li.querySelectorAll('input[type=radio]')[q.correcta]; if (r) r.checked = true; }
         bloquear(li);

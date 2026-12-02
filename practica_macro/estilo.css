@@ -326,3 +326,52 @@ body.sin-ayudas .ayuda { display: none !important; }
 .modo-local { font-size: .78rem; color: var(--slate); }
 .contador { text-decoration: none; }
 @media (max-width: 420px) { .interruptor .int-txt { display: none; } .btn-espacio { padding: 6px 10px; } }
+
+/* ---------- Guía interactiva de subbalanzas (Balanza de Pagos · EPD 7) ---------- */
+.campo:has(.unidad) input { padding-right: 54px; }
+.guia-epd-wrap { margin: 12px 0 14px; }
+.guia-bp {
+  background: var(--card); border: 1px solid #cfe0f0; border-left: 4px solid var(--cobalt);
+  border-radius: var(--r); padding: 10px 14px; margin: 10px 0 6px;
+  box-shadow: 0 2px 10px rgba(11, 28, 54, .04);
+}
+.guia-bp summary {
+  cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; font-family: 'Outfit', 'Inter', sans-serif; font-weight: 700; font-size: .96rem;
+  color: var(--navy); user-select: none; padding: 2px 0;
+}
+.guia-bp summary::-webkit-details-marker { display: none; }
+.guia-bp summary .guia-chev {
+  font-size: .78rem; color: var(--cobalt); background: #eaf3fa; padding: 2px 9px; border-radius: 99px;
+  font-weight: 700; flex: none;
+}
+.guia-bp[open] summary .guia-chev::before { content: "Ocultar ▲"; }
+.guia-bp:not([open]) summary .guia-chev::before { content: "Desplegar ▼"; }
+.guia-cuerpo { margin-top: 10px; padding-top: 10px; border-top: 1px dashed #d6e2ee; font-size: .88rem; }
+.guia-regla {
+  background: #f0f7ff; border: 1px solid #cde1f4; border-radius: 10px; padding: 8px 12px;
+  margin: 0 0 10px; color: var(--navy); line-height: 1.45;
+}
+.guia-grid { display: grid; gap: 10px; }
+@media (min-width: 680px) { .guia-grid { grid-template-columns: 1fr 1fr; } }
+.guia-card {
+  background: #fafbfd; border: 1px solid #e1e8f0; border-radius: 10px; padding: 10px 12px;
+  border-top: 3px solid var(--cobalt);
+}
+.guia-card.ck { border-top-color: var(--azure); }
+.guia-card.cf { border-top-color: var(--gold); }
+.guia-card.full { grid-column: 1 / -1; }
+.guia-card h3 { margin: 0 0 6px; font-size: .9rem; color: var(--navy); display: flex; align-items: center; gap: 6px; }
+.guia-card ul { margin: 0; padding-left: 16px; }
+.guia-card li { margin: 4px 0; color: #334155; line-height: 1.42; }
+.guia-ojo {
+  margin-top: 8px; background: var(--gold-soft); border-left: 3px solid var(--gold);
+  border-radius: 8px; padding: 7px 10px; font-size: .84rem; color: #7c4a03; line-height: 1.42;
+}
+.bp-pos { color: var(--teal); font-weight: 700; }
+.bp-neg { color: var(--crimson); font-weight: 700; }
+.bp-inc { color: var(--gold); font-weight: 700; }
+.tabla.bp td:nth-child(2) { text-align: left; }
+.tabla.bp tr.subtot td { background: #f0f7ff; font-weight: 700; color: var(--navy); }
+.tabla.bp tr.dest td { background: #fef3c7; font-weight: 700; color: var(--navy); }
+.tabla.bp tr.okrow td { background: #ecfdf5; font-weight: 700; color: #065f46; }
