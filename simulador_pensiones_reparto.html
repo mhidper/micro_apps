@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulador Sistema de Reparto y Demografía · PSLL UPO</title>
+<style>
+  :root {
+    --pino: #113927;
+    --salvia: #76927A;
+    --coral: #E98F71;
+    --coral-dark: #C86D51;
+    --menta: #F4F8F5;
+    --borde: #C2D8C9;
+    --tinta: #2F3A30;
+    --blanco: #FFFFFF;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Calibri', 'Segoe UI', system-ui, sans-serif;
+    background: var(--menta);
+    color: var(--tinta);
+    padding: 16px;
+    line-height: 1.45;
+  }
+  .container { max-width: 720px; margin: 0 auto; }
+  header {
+    background: var(--pino);
+    color: var(--blanco);
+    padding: 18px 20px;
+    border-radius: 14px;
+    border-bottom: 5px solid var(--coral);
+    margin-bottom: 16px;
+  }
+  header .tag {
+    font-size: 12px; font-weight: 700; letter-spacing: 1px;
+    color: var(--coral); text-transform: uppercase;
+  }
+  header h1 { font-size: 22px; margin-top: 4px; line-height: 1.2; }
+  header p { font-size: 14px; color: #D7E5DC; margin-top: 6px; }
+  .card {
+    background: var(--blanco);
+    border: 1.5px solid var(--borde);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+    box-shadow: 0 3px 12px rgba(17,57,39,0.05);
+  }
+  .card h2 { font-size: 16px; color: var(--pino); margin-bottom: 10px; }
+  .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .btn-preset {
+    background: var(--menta); border: 1.5px solid var(--salvia); color: var(--pino);
+    padding: 7px 12px; border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer;
+  }
+  .btn-preset.active, .btn-preset:hover {
+    background: var(--pino); color: var(--blanco); border-color: var(--pino);
+  }
+  .slider-row { margin-bottom: 14px; }
+  .slider-head { display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+  .slider-head span.val { color: var(--coral-dark); font-family: monospace; font-size: 15px; }
+  input[type="range"] { width: 100%; accent-color: var(--pino); cursor: pointer; }
+  .kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .kpi {
+    background: var(--menta); border: 1px solid var(--borde);
+    border-radius: 10px; padding: 12px; text-align: center;
+  }
+  .kpi.alert { background: #FDF4F0; border-color: var(--coral); }
+  .kpi .lbl { font-size: 12px; color: var(--salvia); font-weight: 700; text-transform: uppercase; }
+  .kpi .num { font-size: 24px; font-weight: 800; color: var(--pino); margin: 4px 0; }
+  .kpi.alert .num { color: var(--coral-dark); }
+  .kpi .sub { font-size: 12px; color: var(--tinta); }
+  .verdict {
+    background: var(--pino); color: var(--blanco);
+    border-left: 6px solid var(--coral); border-radius: 10px;
+    padding: 14px 16px; font-size: 14.5px;
+  }
+  .verdict strong { color: var(--coral); }
+  .eq-box {
+    background: #F9FBF9; border: 1px dashed var(--salvia); border-radius: 8px;
+    padding: 8px 12px; text-align: center; font-weight: 700; color: var(--pino);
+    margin-bottom: 12px; font-size: 14px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="tag">PSLL · UPO · Laboratorio Sesión EB 16</div>
+    <h1>Simulador del Sistema de Reparto y Choque Demográfico</h1>
+    <p>Rol: Analista de Seguridad Social. Ajusta la demografía, la generosidad y el tipo de cotización.</p>
+  </header>
+
+  <div class="card">
+    <h2>Escenarios rápidos de España</h2>
+    <div class="presets">
+      <button class="btn-preset active" onclick="setPreset(2.10, 62, 28.3, 1.1, this)">España 2024 (2,10)</button>
+      <button class="btn-preset" onclick="setPreset(1.25, 62, 28.3, 1.1, this)">Baby Boom 2050 (1,25)</button>
+      <button class="btn-preset" onclick="setPreset(1.25, 56, 31.0, 1.8, this)">Ajuste mixto 2050</button>
+    </div>
+    <div class="eq-box">c* = (P / L) · (p / w) &nbsp;|&nbsp; r_implícito ≈ n + g</div>
+
+    <div class="slider-row">
+      <div class="slider-head"><span>Ratio cotizantes / pensionista (L/P)</span><span class="val" id="v-ratio">2.10</span></div>
+      <input type="range" id="s-ratio" min="1.10" max="2.60" step="0.05" value="2.10" oninput="calc()">
+    </div>
+    <div class="slider-row">
+      <div class="slider-head"><span>Tasa de beneficio (p/w · pensión/salario)</span><span class="val" id="v-benef">62%</span></div>
+      <input type="range" id="s-benef" min="45" max="75" step="1" value="62" oninput="calc()">
+    </div>
+    <div class="slider-row">
+      <div class="slider-head"><span>Tipo efectivo de cotización (c)</span><span class="val" id="v-cot">28.3%</span></div>
+      <input type="range" id="s-cot" min="22.0" max="42.0" step="0.3" value="28.3" oninput="calc()">
+    </div>
+    <div class="slider-row">
+      <div class="slider-head"><span>Crecimiento anual productividad (g)</span><span class="val" id="v-prod">1.1%</span></div>
+      <input type="range" id="s-prod" min="0.4" max="2.5" step="0.1" value="1.1" oninput="calc()">
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Resultados actuariales en tiempo real</h2>
+    <div class="kpis">
+      <div class="kpi">
+        <div class="lbl">Cotización de equilibrio (c*)</div>
+        <div class="num" id="out-ceq">29.5%</div>
+        <div class="sub">Para déficit contributivo = 0</div>
+      </div>
+      <div class="kpi alert" id="box-def">
+        <div class="lbl">Brecha contributiva est.</div>
+        <div class="num" id="out-def">-3.8% PIB</div>
+        <div class="sub" id="out-cobertura">Cotizaciones cubren 73%</div>
+      </div>
+      <div class="kpi">
+        <div class="lbl">Rendimiento implícito (n+g)</div>
+        <div class="num" id="out-r">1.1%</div>
+        <div class="sub">Según crecimiento masa salarial</div>
+      </div>
+      <div class="kpi">
+        <div class="lbl">Cobertura Fondo (14.000 M€)</div>
+        <div class="num" id="out-fondo">85 días</div>
+        <div class="sub">De déficit contributivo anual</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="verdict" id="verdict"></div>
+</div>
+
+<script>
+function setPreset(ratio, benef, cot, prod, btn) {
+  document.getElementById('s-ratio').value = ratio;
+  document.getElementById('s-benef').value = benef;
+  document.getElementById('s-cot').value = cot;
+  document.getElementById('s-prod').value = prod;
+  document.querySelectorAll('.btn-preset').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  calc();
+}
+
+function calc() {
+  const ratio = parseFloat(document.getElementById('s-ratio').value);
+  const benef = parseFloat(document.getElementById('s-benef').value);
+  const cot = parseFloat(document.getElementById('s-cot').value);
+  const prod = parseFloat(document.getElementById('s-prod').value);
+
+  document.getElementById('v-ratio').textContent = ratio.toFixed(2);
+  document.getElementById('v-benef').textContent = benef.toFixed(0) + '%';
+  document.getElementById('v-cot').textContent = cot.toFixed(1) + '%';
+  document.getElementById('v-prod').textContent = prod.toFixed(1) + '%';
+
+  const dep = 1.0 / ratio;
+  const ceq = dep * benef;
+  // Escala calibrada al caso español 2024: ratio 2.10, benef 62, cot 28.3 -> ~14.2% gasto, ~10.5% ing -> -3.7% PIB
+  const gastoPib = 14.26 * (dep / (1 / 2.10)) * (benef / 62.0);
+  const ingPib = 10.47 * (cot / 28.3);
+  const saldoPib = ingPib - gastoPib;
+  const cobertura = Math.min(130, (ingPib / gastoPib) * 100);
+
+  // Crecimiento demográfico laboral n estimado según ratio
+  const n = (ratio >= 2.0) ? 0.2 : (ratio >= 1.5 ? -0.3 : -0.7);
+  const rImpl = n + prod;
+
+  // Fondo de Reserva 14.000 M€ frente a déficit anual en M€ (1% PIB ~ 15.850 M€)
+  const deficitEur = Math.max(0, -saldoPib) * 15850;
+  const diasFondo = deficitEur > 50 ? Math.round((14000 / deficitEur) * 365) : 999;
+
+  document.getElementById('out-ceq').textContent = ceq.toFixed(1) + '%';
+  document.getElementById('out-def').textContent = (saldoPib >= 0 ? '+' : '') + saldoPib.toFixed(1) + '% PIB';
+  document.getElementById('out-cobertura').textContent = 'Cotizaciones cubren ' + cobertura.toFixed(0) + '%';
+  document.getElementById('out-r').textContent = (rImpl >= 0 ? '+' : '') + rImpl.toFixed(1) + '%';
+  document.getElementById('out-fondo').textContent = diasFondo >= 999 ? 'Sin déficit' : diasFondo + ' días';
+
+  const boxDef = document.getElementById('box-def');
+  if (saldoPib < -1.5) boxDef.classList.add('alert'); else boxDef.classList.remove('alert');
+
+  let msg = '';
+  if (saldoPib >= -0.3) {
+    msg = '<strong>Diagnóstico:</strong> Equilibrio contributivo cercano a cero. El sistema se sostiene sin exigir transferencias masivas del Estado.';
+  } else if (saldoPib > -4.5) {
+    msg = '<strong>Diagnóstico:</strong> Déficit contributivo moderado-alto (' + saldoPib.toFixed(1) + '% PIB). Exige transferencias estatales vía impuestos o deuda; el Fondo de Reserva se agotaría en ' + diasFondo + ' días.';
+  } else {
+    msg = '<strong>Alerta estructural:</strong> Con ' + ratio.toFixed(2) + ' cotizantes por pensionista y tasa de beneficio del ' + benef + '%, la cotización de equilibrio salta al ' + ceq.toFixed(1) + '%. Imposible sostenerlo sin elevar productividad, retrasar el retiro o reformar parámetros.';
+  }
+  document.getElementById('verdict').innerHTML = msg;
+}
+calc();
+</script>
+</body>
+</html>

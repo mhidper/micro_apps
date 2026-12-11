@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulador Reformas y Equidad Intergeneracional · PSLL UPO</title>
+<style>
+  :root {
+    --pino: #113927;
+    --salvia: #76927A;
+    --coral: #E98F71;
+    --coral-dark: #C86D51;
+    --menta: #F4F8F5;
+    --borde: #C2D8C9;
+    --tinta: #2F3A30;
+    --blanco: #FFFFFF;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Calibri', 'Segoe UI', system-ui, sans-serif;
+    background: var(--menta);
+    color: var(--tinta);
+    padding: 16px;
+    line-height: 1.45;
+  }
+  .container { max-width: 720px; margin: 0 auto; }
+  header {
+    background: var(--pino);
+    color: var(--blanco);
+    padding: 18px 20px;
+    border-radius: 14px;
+    border-bottom: 5px solid var(--coral);
+    margin-bottom: 16px;
+  }
+  header .tag {
+    font-size: 12px; font-weight: 700; letter-spacing: 1px;
+    color: var(--coral); text-transform: uppercase;
+  }
+  header h1 { font-size: 22px; margin-top: 4px; line-height: 1.2; }
+  header p { font-size: 14px; color: #D7E5DC; margin-top: 6px; }
+  .card {
+    background: var(--blanco);
+    border: 1.5px solid var(--borde);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+    box-shadow: 0 3px 12px rgba(17,57,39,0.05);
+  }
+  .card h2 { font-size: 16px; color: var(--pino); margin-bottom: 10px; }
+  .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .btn-preset {
+    background: var(--menta); border: 1.5px solid var(--salvia); color: var(--pino);
+    padding: 7px 12px; border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer;
+  }
+  .btn-preset.active, .btn-preset:hover {
+    background: var(--pino); color: var(--blanco); border-color: var(--pino);
+  }
+  .slider-row { margin-bottom: 14px; }
+  .slider-head { display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+  .slider-head span.val { color: var(--coral-dark); font-family: monospace; font-size: 15px; }
+  input[type="range"] { width: 100%; accent-color: var(--pino); cursor: pointer; }
+  .toggles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
+  label.chk {
+    display: flex; align-items: center; gap: 8px; background: var(--menta);
+    border: 1px solid var(--borde); border-radius: 8px; padding: 9px 10px;
+    font-size: 13.5px; font-weight: 700; cursor: pointer;
+  }
+  .kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .kpi {
+    background: var(--menta); border: 1px solid var(--borde);
+    border-radius: 10px; padding: 12px; text-align: center;
+  }
+  .kpi.alert { background: #FDF4F0; border-color: var(--coral); }
+  .kpi .lbl { font-size: 12px; color: var(--salvia); font-weight: 700; text-transform: uppercase; }
+  .kpi .num { font-size: 23px; font-weight: 800; color: var(--pino); margin: 4px 0; }
+  .kpi.alert .num { color: var(--coral-dark); }
+  .kpi .sub { font-size: 12px; color: var(--tinta); }
+  .verdict {
+    background: var(--pino); color: var(--blanco);
+    border-left: 6px solid var(--coral); border-radius: 10px;
+    padding: 14px 16px; font-size: 14.5px;
+  }
+  .verdict strong { color: var(--coral); }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="tag">PSLL · UPO · Laboratorio Sesión EB 17</div>
+    <h1>Simulador de Reformas y Equidad Intergeneracional (2050)</h1>
+    <p>Rol: Analista de Política Pública. Diseña un paquete sostenible sin disparar la cuña fiscal.</p>
+  </header>
+
+  <div class="card">
+    <h2>Paquetes de reforma de referencia</h2>
+    <div class="presets">
+      <button class="btn-preset active" onclick="setPack(65.2, 1.3, 1.1, true, false, this)">Reforma 2021–23 actual</button>
+      <button class="btn-preset" onclick="setPack(67.0, 0.8, 1.6, false, true, this)">Equilibrio Nórdico (Nocional)</button>
+      <button class="btn-preset" onclick="setPack(66.5, 2.2, 1.1, true, false, this)">Solo subir cotizaciones</button>
+    </div>
+
+    <div class="slider-row">
+      <div class="slider-head"><span>Edad efectiva de jubilación (años)</span><span class="val" id="v-edad">65.2</span></div>
+      <input type="range" id="s-edad" min="64.5" max="68.0" step="0.1" value="65.2" oninput="calc()">
+    </div>
+    <div class="slider-row">
+      <div class="slider-head"><span>Sobrecotización MEI / Solidaridad (+pp PIB)</span><span class="val" id="v-ing">1.3 pp</span></div>
+      <input type="range" id="s-ing" min="0.0" max="2.5" step="0.1" value="1.3" oninput="calc()">
+    </div>
+    <div class="slider-row">
+      <div class="slider-head"><span>Crecimiento productividad (g anual)</span><span class="val" id="v-prod">1.1%</span></div>
+      <input type="range" id="s-prod" min="0.7" max="2.2" step="0.1" value="1.1" oninput="calc()">
+    </div>
+    <div class="toggles">
+      <label class="chk"><input type="checkbox" id="c-ipc" checked onchange="calc()"> Indexación 100% al IPC</label>
+      <label class="chk"><input type="checkbox" id="c-noc" onchange="calc()"> Cuentas nocionales + 2º pilar</label>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Impacto proyectado en 2050</h2>
+    <div class="kpis">
+      <div class="kpi" id="box-regla">
+        <div class="lbl">Gasto neto regla AIReF</div>
+        <div class="num" id="out-neto">13.1% PIB</div>
+        <div class="sub" id="out-regla">Umbral 13,3%: CUMPLE</div>
+      </div>
+      <div class="kpi alert" id="box-cuna">
+        <div class="lbl">Cuña fiscal sobre trabajo</div>
+        <div class="num" id="out-cuna">40.5%</div>
+        <div class="sub">Media OCDE: 34,8%</div>
+      </div>
+      <div class="kpi">
+        <div class="lbl">Gasto bruto 2050</div>
+        <div class="num" id="out-bruto">16.3% PIB</div>
+        <div class="sub">Pico demográfico baby boom</div>
+      </div>
+      <div class="kpi">
+        <div class="lbl">Tasa de reemplazo neta</div>
+        <div class="num" id="out-reemp">78%</div>
+        <div class="sub">Media OCDE: 63%</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="verdict" id="verdict"></div>
+</div>
+
+<script>
+function setPack(edad, ing, prod, ipc, noc, btn) {
+  document.getElementById('s-edad').value = edad;
+  document.getElementById('s-ing').value = ing;
+  document.getElementById('s-prod').value = prod;
+  document.getElementById('c-ipc').checked = ipc;
+  document.getElementById('c-noc').checked = noc;
+  document.querySelectorAll('.btn-preset').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  calc();
+}
+
+function calc() {
+  const edad = parseFloat(document.getElementById('s-edad').value);
+  const ing = parseFloat(document.getElementById('s-ing').value);
+  const prod = parseFloat(document.getElementById('s-prod').value);
+  const ipc = document.getElementById('c-ipc').checked;
+  const noc = document.getElementById('c-noc').checked;
+
+  document.getElementById('v-edad').textContent = edad.toFixed(1);
+  document.getElementById('v-ing').textContent = ing.toFixed(1) + ' pp';
+  document.getElementById('v-prod').textContent = prod.toFixed(1) + '%';
+
+  let bruto = 16.3 - (edad - 65.2) * 1.15 - (prod - 1.1) * 0.95;
+  if (!ipc) bruto -= 1.25;
+  if (noc) bruto -= 1.10;
+  bruto = Math.max(11.5, Math.min(18.5, bruto));
+
+  // Regla de gasto media 2022-2050 calibrada a ~13.1% con paquete actual
+  const media22_50 = (13.1 + (bruto - 16.3) * 0.55) - (ing - 1.3) * 0.85;
+  const cuna = 39.2 + ing * 1.05 - (noc ? 0.6 : 0);
+  let reemp = 78.0 - (ipc ? 0 : 7.0) - (noc ? 9.0 : 0) + (edad - 65.2) * 2.5;
+  reemp = Math.max(54, Math.min(84, reemp));
+
+  document.getElementById('out-neto').textContent = media22_50.toFixed(1) + '% PIB';
+  document.getElementById('out-bruto').textContent = bruto.toFixed(1) + '% PIB';
+  document.getElementById('out-cuna').textContent = cuna.toFixed(1) + '%';
+  document.getElementById('out-reemp').textContent = reemp.toFixed(0) + '%';
+
+  const cumple = media22_50 <= 13.3;
+  document.getElementById('out-regla').textContent = 'Umbral 13,3%: ' + (cumple ? 'CUMPLE' : 'INCUMPLE');
+  document.getElementById('box-regla').classList.toggle('alert', !cumple);
+  document.getElementById('box-cuna').classList.toggle('alert', cuna > 38.0);
+
+  let msg = '';
+  if (!cumple) {
+    msg = '<strong>Alerta fiscal:</strong> Se incumple el umbral del 13,3% de la regla de gasto. Se activarían ajustes automáticos en cotizaciones o prestaciones.';
+  } else if (cuna > 40.0) {
+    msg = '<strong>Equilibrio frágil:</strong> Cumple técnicamente la regla de gasto (' + media22_50.toFixed(1) + '%), pero dispara la cuña fiscal al ' + cuna.toFixed(1) + '% (vs. 34,8% OCDE), lastrando empleo juvenil y competitividad.';
+  } else {
+    msg = '<strong>Solución equilibrada:</strong> Combina vidas laborales más largas, mayor productividad (' + prod.toFixed(1) + '%) y transparencia actuarial sin asfixiar el trabajo (cuña ' + cuna.toFixed(1) + '%).';
+  }
+  document.getElementById('verdict').innerHTML = msg;
+}
+calc();
+</script>
+</body>
+</html>
